@@ -30,22 +30,45 @@ Three combinations of minimum support and confidence thresholds were evaluated.
 | 2 | 30% | 70% | 312 |
 | 3 | 10% | 80% | 501 |
 
-## Selected Results
 
-| Association Rule | Support | Confidence | Lift |
-|---|---:|---:|---:|
-| Survived + High Fare → First Class | 11.50% | 93.58% | 3.84 |
-| Adult + High Fare → First Class | 13.42% | 88.81% | 3.65 |
-| High Fare → First Class | 15.67% | 86.88% | 3.57 |
-| First Class + Female → Survived | 10.26% | 96.81% | 2.51 |
-| Third Class → Did Not Survive | 41.49% | 75.56% | 1.23 |
+## Results
+
+### Top 5 Association Rules by Confidence
+
+The following rules were identified using a minimum support of 30% and a minimum confidence of 70%.
+
+| Antecedent (IF) | Consequent (THEN) | Support | Confidence | Lift |
+|---|---|---:|---:|---:|
+| Male, Low Fare, No Siblings/Spouses, Did Not Survive | No Parents/Children | 31.57% | 99.29% | 1.307 |
+| Adult, Male, Low Fare, No Siblings/Spouses | No Parents/Children | 31.34% | 99.29% | 1.307 |
+| Male, Low Fare, No Siblings/Spouses | No Parents/Children | 35.29% | 98.74% | 1.299 |
+| Adult, Male, Low Fare | No Parents/Children | 32.92% | 98.65% | 1.298 |
+| Adult, Low Fare, No Siblings/Spouses, Did Not Survive | No Parents/Children | 30.44% | 98.54% | 1.297 |
+
+These results demonstrate a consistent association between the identified passenger groups and traveling without parents or children aboard.
+
+### Top 5 Association Rules by Lift
+
+| Antecedent (IF) | Consequent (THEN) | Support | Confidence | Lift |
+|---|---|---:|---:|---:|
+| Survived, High Fare | First Class | 11.50% | 93.58% | 3.84 |
+| Adult, High Fare | First Class | 13.42% | 88.81% | 3.65 |
+| High Fare, No Parents/Children | First Class | 10.15% | 88.24% | 3.62 |
+| High Fare | First Class | 15.67% | 86.88% | 3.57 |
+| First Class, Female | Survived | 10.26% | 96.81% | 2.51 |
 
 ## Key Findings
 
-- Approximately 96.81% of female first-class passengers in the dataset survived.
-- High ticket fares were strongly associated with first-class travel.
-- Lowering the minimum support threshold helped uncover less frequent patterns.
-- Confidence alone does not determine the strength of an association; lift and support provide additional context.
+- Passengers who survived and paid a high fare were 3.84 times as likely to have traveled in first class as passengers overall.
+- Approximately 96.81% of female first-class passengers survived, corresponding to a lift of 2.51.
+- Rules with the highest confidence did not necessarily have the highest lift.
+- Evaluating support, confidence, and lift together provides a more comprehensive understanding of relationships within the dataset.
+- Association rules reveal patterns and relationships but do not establish causation.
+
+## Business Applications
+
+The techniques demonstrated in this project can be applied to market basket analysis, customer behavior analysis, product recommendations, cross-selling strategies, and identifying meaningful relationships within business datasets.
+
 
 ## Business Applications
 
